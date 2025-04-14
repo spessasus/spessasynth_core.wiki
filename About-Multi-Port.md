@@ -25,7 +25,6 @@ This meta-event allows for distinguishing events on different ports, effectively
 
 ## SpessaSynth Implementation
 
-
 [**The code responsible for assigning the ports.**](https://github.com/spessasus/SpessaSynth/blob/7724bfc6fa67f35741e5778de8c1e4df19dc184d/src/spessasynth_lib/sequencer/worklet_sequencer/song_control.js#L19-L45)
 
 

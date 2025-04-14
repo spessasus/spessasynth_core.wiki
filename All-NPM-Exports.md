@@ -6,7 +6,24 @@ This is a (non-exhaustive) list of exports in the NPM package
 > as this ensures that if something gets updated, your program won't break.
 
 ### Synthesizer and Sequencer
-**TODO**
+- SpessaSynthProcessor - the main sythesis engine.
+- SpessaSynthSequencer - the main sequencer engine.
+- SynthesizerSnapshot - the class for manipulating synthesizer snapshots.
+- ChannelSnapshot - a part of SynthesizerSnapshot, represents a single channel.
+- KeyModifier - for the key modifer manager.
+
+### Enums
+- masterParameterType - for setting master parameters.
+- channelConfiguration - for setting the channel configuration. (currently only velocity override)
+- interpolationTypes - the available interpolation types.
+- synthDisplayTypes - for the `synthdisplay` event.
+- ChannelSnapshot - a subclass of SynthesizerShanshot, a snapshot of a single MIDI channel in the thread.
+- DEFAULT_PERCUSSION - the default drum channel, i.e. channel 9.
+- VOICE_CAP - the default voice cap of the synthesizer. Currently, 350.
+- NON_CC_INDEX_OFFSET - the offset for other modulator sources for controller locking, i.e., 128.
+- ALL_CHANNELS_OR_DIFFERENT_ACTION - the number that does a different action for a synthesizer function when put in the "channel" argument, i.e., -1.
+- DEFAULT_SYNTH_MODE - the default synthesizer sysEx and bank select mode, i.e., `gs`
+- MIDI_CHANNEL_COUNT - the default MIDI channel amount, i.e., 16.
 
 ### SoundFont
 - BasicSoundBank - represents a sound bank file. (be it DLS or SF2)
@@ -22,6 +39,7 @@ This is a (non-exhaustive) list of exports in the NPM package
 
 ### MIDI
 - MIDI - the MIDI file parser.
+- MIDISequenceData - the parent class of BasicMIDI, containing all the information without the memory-intensive track and embedded sound bank data.
 - BasicMIDI - the base class for MIDI sequences.
 - MIDIBuilder - the MIDI file builder.
 - MIDIMessage - represents a single MIDI/meta/sysEx event.
@@ -29,7 +47,8 @@ This is a (non-exhaustive) list of exports in the NPM package
 
 ### Others
 - IndexedByteArray - an Uint8Array with an internal counter called `currentIndex`. Extensively used in the library.
-- audioBufferToWav - a function that converts audio buffer to a WAV file.
+- audioToWav - a function that converts PCM audio data to a WAV file.
 - SpessaSynthLogging - a function to control log output of the library.
 - midiControllers - an enum for all MIDI controllers.
 - messageTypes - an enum for all the MIDI event status bytes.
+- SpessaSynthCoreUtils - some utilites and byte functions of the library, used by `spessasynth_lib` and might be useful for your project too!

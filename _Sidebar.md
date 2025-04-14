@@ -2,9 +2,14 @@
 - [Home](Home)
 # spessasynth_core Documentation
 ### [Basic usage](Getting-Started)
-### [Sound bank parser](Sound-Bank-Parser)
+
+### [SpessaSynthProcessor](SpessaSynthProcessor-Class)
+
+- [KeyModifierManager](Key-Modifier-Manager)
 
 ### [All NPM exports](All-NPM-Exports)
+
+### [Sound banks](Sound-Bank-Parser)
 
 - [Preset](Preset-Class)
 - [Sample](Sample-Class)
