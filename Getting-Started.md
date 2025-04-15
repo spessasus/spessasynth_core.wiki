@@ -1,3 +1,6 @@
-## TODO
+# Getting started with spessasynth_core
 
-For now, please refer to the `examples` directory.
+## Installation
+```shell
+npm install --save spessasynth_core
+```
