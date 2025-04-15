@@ -9,6 +9,8 @@ This should serve as the complete documentation of the library.
 
 ## spessasynth_core documentation
 - [Getting started with spessasynth_core](Getting-Started)
+- [SpessaSynthProcessor](SpessaSynthProcessor-Class) - Responsible for generating sound.
+- [SpessaSynthSequnecer](SpessaSynthSequencer-Class) - Responsible for playing MIDI sequences.
 - [Sound Banks](Sound-Bank-Parser) - Responsible for parsing an SF2 file.
 - [MIDI parser](MIDI-Parser) - Responsible for parsing a MIDI file.
 - [Logging](Logging) - How to control spessasynth_core's console output.

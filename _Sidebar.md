@@ -7,6 +7,8 @@
 
 - [KeyModifierManager](Key-Modifier-Manager)
 
+### [SpessaSynthSequencer](SpessaSynthSequencer-Class)
+
 ### [All NPM exports](All-NPM-Exports)
 
 ### [Sound banks](Sound-Bank-Parser)
