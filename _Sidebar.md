@@ -30,6 +30,7 @@
 ### [Managing the console output](Logging)
 
 # Info
+### [Developing](Developing)
 ### [About Multi Port Files](About-Multi-Port)
 ### [SF2 RMIDI Extension Specification](https://github.com/spessasus/sf2-rmidi-specification#readme)
 
