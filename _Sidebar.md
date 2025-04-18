@@ -6,6 +6,7 @@
 ### [SpessaSynthProcessor](SpessaSynthProcessor-Class)
 
 - [KeyModifierManager](Key-Modifier-Manager)
+- [Event types](Synth-Event-Types)
 
 ### [SpessaSynthSequencer](SpessaSynthSequencer-Class)
 
