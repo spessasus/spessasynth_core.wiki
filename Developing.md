@@ -21,7 +21,7 @@ It also enforces the requirement of **spessasynth_core being able to run in the 
      - SpessaSynth
 
 8. Execute `chmod +x *.sh` in `spessasynth_lib` and `SpessaSynth`
-9. Execute `npm run debug` in `SpessaSynth`
+9. Execute `npm run debug` in `SpessaSynth` and `spessasynth_lib`
 
 ### Start coding
 To test your changes, run `npm run build` in `SpessaSynth` again and hard-reload the page via `Ctrl + Shift + R`.
