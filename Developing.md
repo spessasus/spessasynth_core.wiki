@@ -26,6 +26,10 @@ It also enforces the requirement of **spessasynth_core being able to run in the 
 ### Start coding
 To test your changes, run `npm run build` in `SpessaSynth` again and hard-reload the page via `Ctrl + Shift + R`.
 
+> [!CAUTION]
+> Source maps in audioWorklet don't seem to work on Firefox.
+> You must use a Chromium-based browser instead.
+
 ### Create a pull request
 After everything works as planned, open the pull request.
 
