@@ -141,7 +141,6 @@ Below is the list of currently implemented Non-Registered Parameters.
 | 0x1      | 0x9      | Vibrato depth     | Controls the vibrato depth. Depth ratio is as calculated as follows: `depth = value / 2`   | 0 (disabled)       |
 | 0x1      | 0xA      | Vibrato delay     | Controls the vibrato delay. Calculation to seconds is as follows: `(64 / value) / 3`       | 0 (disabled)       |
 | 0x1      | 0x20     | TVF Filter Cutoff | Controls the filter cutoff using the CC 74 (brightness)                                    | 64 (no change)     |
-| 0x1D     | N/A      | Drum Reverb       | Adjusts the reverb controller if the channel is drum chanel                                | 0 (default reverb) |
 | 0x01     | 0x66     | EG Release Time   | Controls the volume envelope release time using CC 72                                      | 64 (no change)     |
 | 0x01     | 0x64     | EG Attack Time    | Controls the volume envelope attack time using CC 73                                       | 64 (no change)     |
 
@@ -193,15 +192,19 @@ Note that XG Drums (on bank 127 instead of 128) are used if available.
 ### GS Parameters
 Below are the supported GS SysEx Parameters.
 
-| Name                         | Description                                                            |
-|------------------------------|------------------------------------------------------------------------|
-| Roland GS Use for drums part | Can turn the desired channel into a drum channel.                      |
-| Roland GS Master Pan         | Controls the overall synth's stereo panning.                           |
-| Roland GS Master Volume      | Controls the overall synth's volume.                                   | 
-| Roland GS Reverb Level       | Same as CC 91 (reverb depth)                                           | 
-| Roland GS Chorus Level       | Same as CC 92 (chorus depth)                                           |
-| Roland GS Pan Position       | Same as CC 10 (pan position) except 0 mean random pan for every voice. | 
-| Roland GS Scale Tuning       | Similar to MTS Scale Octave Tuning.                                    |
+| Name                   | Description                                                                      |
+|------------------------|----------------------------------------------------------------------------------|
+| Use for drums part     | Can turn the desired channel into a drum channel.                                |
+| Master Pan             | Controls the overall synth's stereo panning.                                     |
+| Master Volume          | Controls the overall synth's volume.                                             | 
+| Master Reverb          | Controls the overall synth's reverb level.                                       | 
+| Master Chorus          | Controls the overall synth's chorus level.                                       | 
+| Key Shift              | Transposes the keys by a given amount.                                           |
+| Reverb Level           | Same as CC 91 (reverb depth)                                                     | 
+| Chorus Level           | Same as CC 92 (chorus depth)                                                     |
+| Pan Position           | Same as CC 10 (pan position) except 0 mean random pan for every voice.           | 
+| Scale Tuning           | Similar to MTS Scale Octave Tuning.                                              |
+| Controller to Paramter | Defines how a controller affects the sound. See page 198 of the SC-88Pro Manual. |
 
 ### XG Part Setup
 Below are the supported part setup messages for XG.
