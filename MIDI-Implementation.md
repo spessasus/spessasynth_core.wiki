@@ -192,19 +192,19 @@ Note that XG Drums (on bank 127 instead of 128) are used if available.
 ### GS Parameters
 Below are the supported GS SysEx Parameters.
 
-| Name                   | Description                                                                      |
-|------------------------|----------------------------------------------------------------------------------|
-| Use for drums part     | Can turn the desired channel into a drum channel.                                |
-| Master Pan             | Controls the overall synth's stereo panning.                                     |
-| Master Volume          | Controls the overall synth's volume.                                             | 
-| Master Reverb          | Controls the overall synth's reverb level.                                       | 
-| Master Chorus          | Controls the overall synth's chorus level.                                       | 
-| Key Shift              | Transposes the keys by a given amount.                                           |
-| Reverb Level           | Same as CC 91 (reverb depth)                                                     | 
-| Chorus Level           | Same as CC 92 (chorus depth)                                                     |
-| Pan Position           | Same as CC 10 (pan position) except 0 mean random pan for every voice.           | 
-| Scale Tuning           | Similar to MTS Scale Octave Tuning.                                              |
-| Controller to Paramter | Defines how a controller affects the sound. See page 198 of the SC-88Pro Manual. |
+| Name                    | Description                                                                      |
+|-------------------------|----------------------------------------------------------------------------------|
+| Use for drums part      | Can turn the desired channel into a drum channel.                                |
+| Master Pan              | Controls the overall synth's stereo panning.                                     |
+| Master Volume           | Controls the overall synth's volume.                                             | 
+| Master Reverb           | Controls the overall synth's reverb level.                                       | 
+| Master Chorus           | Controls the overall synth's chorus level.                                       | 
+| Key Shift               | Transposes the keys by a given amount.                                           |
+| Reverb Level            | Same as CC 91 (reverb depth)                                                     | 
+| Chorus Level            | Same as CC 92 (chorus depth)                                                     |
+| Pan Position            | Same as CC 10 (pan position) except 0 mean random pan for every voice.           | 
+| Scale Tuning            | Similar to MTS Scale Octave Tuning.                                              |
+| Controller to Parameter | Defines how a controller affects the sound. See page 198 of the SC-88Pro Manual. |
 
 ### XG Part Setup
 Below are the supported part setup messages for XG.
