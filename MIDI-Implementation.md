@@ -14,6 +14,7 @@ This describes what messages SpessaSynth can receive.
   * [Parameter Numbers](#parameter-numbers)
     * [Supported Registered Parameters](#supported-registered-parameters)
     * [Supported Non-Registered Parameters](#supported-non-registered-parameters)
+      * [AWE32 NPRN Compatibility Layer](#awe32-nprn-compatibility-layer)
   * [System Exlusives](#system-exlusives)
     * [Supported System Exclusives](#supported-system-exclusives)
     * [Supported Bank systems](#supported-bank-systems)
@@ -67,7 +68,7 @@ Below is the list of controllers supported by default.
 |----------------------|-------------------------------------|--------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
 | 0                    | Bank Select                         | The bank number (0 - 127)                                                                              | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. [See this for more info](#supported-bank-systems)            | 0             |
 | 1                    | Modulation Wheel                    | The modulation depth (0 - 127) mapped to max 50 cents of detune                                        | Controls the vibrato for the given patch.                                                                                                                              | 0             |
-| 5                    | Portamento Time                     | The portamento time (0 - 127)                                                                          | Controls the portamento time. [See portamento implementation](#portamento-implementation) A value of 0 effectively disables portamento.                                                                              | 0             |
+| 5                    | Portamento Time                     | The portamento time (0 - 127)                                                                          | Controls the portamento time. [See portamento implementation](#portamento-implementation) A value of 0 effectively disables portamento.                                | 0             |
 | 6                    | Data Entry MSB                      | Data entry value (0 - 127)                                                                             | This sets the selected RP or NRP to the given value. Note that the RPN and NRPN controllers only select the parameter, while this controller actually sets the values. | none          |
 | 7                    | Main Volume                         | The volume (0 - 127) 0 is silent, 127 is normal volume                                                 | Changes the channel's volume.                                                                                                                                          | 100           |
 | 10                   | Pan                                 | 0 is left, 64 is middle, 127 is right                                                                  | Controls the channel's stereo balance                                                                                                                                  | 64            |
@@ -82,7 +83,7 @@ Below is the list of controllers supported by default.
 | 73                   | Release Time                        | The release time (0- 127) 64 is normal, 0 is the fastest, 127 is the slowest         ⚠️NON-STANDARD!⚠️ | Controls the release time for the given patch.                                                                                                                         | 64            |
 | 74                   | Brightness                          | The brightness (0 - 127) 0 is muffled, 64 is no additional filter, 127 is most clear ⚠️NON-STANDARD!⚠️ | Controls the brightness (lowpass frequency) of the given patch.                                                                                                        | 64            |
 | 84                   | Portamento Control                  | The key number glide should start from (0 - 127)                                                       | Controls the portamento target key. [See portamento implementation](#portamento-implementation)                                                                        | 0             |
-| 91                   | Effects 1 Depth (reverb)            | The reverb depth (0 - 127) [See important info](Modulator-Class#reverb-and-chorus-modulators)          | Controls the reverb effect send for the given channel.                                                                                                                 |  0            |
+| 91                   | Effects 1 Depth (reverb)            | The reverb depth (0 - 127) [See important info](Modulator-Class#reverb-and-chorus-modulators)          | Controls the reverb effect send for the given channel.                                                                                                                 | 0             |
 | 92                   | Effects 2 Depth (tremolo)           | The tremolo depth (0 - 127) mapped to 25dB of loudness variation                     ⚠️NON-STANDARD!⚠️ | Controls the tremolo (trembling) effect for the given patch.                                                                                                           | 0             |
 | 93                   | Effects 3 Depth (chorus)            | The chorus depth (0 - 127) [See important info](Modulator-Class#reverb-and-chorus-modulators)          | Controls the chorus effect for the given channel.                                                                                                                      | 0             |
 | 99                   | Non-Registered Parameter Number MSB | Parameter number (0 - 127)                                                                             | Selects a Non-Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-non-registered-parameters).                      | none          |
@@ -143,6 +144,22 @@ Below is the list of currently implemented Non-Registered Parameters.
 | 0x1      | 0x20     | TVF Filter Cutoff | Controls the filter cutoff using the CC 74 (brightness)                                    | 64 (no change)     |
 | 0x01     | 0x66     | EG Release Time   | Controls the volume envelope release time using CC 72                                      | 64 (no change)     |
 | 0x01     | 0x64     | EG Attack Time    | Controls the volume envelope attack time using CC 73                                       | 64 (no change)     |
+
+#### AWE32 NPRN Compatibility Layer
+As of 3.26.11, spessasynth supports emulation of the AWE32 NRPN generator modification.
+The parameter interpretation is similar to fluidsynth's emulation,
+as it has been tested and found relatively accurate to the sound cards.
+Here are some useful resources about this:
+- [AWE32 Frequently Asked Questions](http://archive.gamedev.net/archive/reference/articles/article445.html)
+- [AWE32 Developer's Information Pack](https://github.com/user-attachments/files/15757220/adip301.pdf)
+- [S. Christian Collins's AWE32 MIDI Conversion Repository](https://github.com/mrbumpy409/AWE32-midi-conversions)
+- [S. Christian Collins's AWE32 NRPN Filter Tests](https://github.com/mrbumpy409/SoundFont-Spec-Test/tree/main/NRPN%20test%20-%20filter)
+- [Fluidsynth AWE32 NPRN implementation](https://github.com/FluidSynth/fluidsynth/wiki/FluidFeatures#nrpn-control-change-implementation-chart)
+
+There are a few differences from fluidsynth's implementation:
+- LSB 16 overrides the `fineTune` generator instead of emitting a pitch-wheel event
+- Effect generators get overriden directly rather than passing through the modulator
+- Filter cutoff and Q have been tuned slightly differently
 
 ## System Exlusives
 ### Supported System Exclusives
