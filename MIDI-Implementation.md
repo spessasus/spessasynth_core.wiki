@@ -14,7 +14,7 @@ This describes what messages SpessaSynth can receive.
   * [Parameter Numbers](#parameter-numbers)
     * [Supported Registered Parameters](#supported-registered-parameters)
     * [Supported Non-Registered Parameters](#supported-non-registered-parameters)
-      * [AWE32 NPRN Compatibility Layer](#awe32-nprn-compatibility-layer)
+      * [AWE32 NRPN Compatibility Layer](#awe32-nrpn-compatibility-layer)
   * [System Exlusives](#system-exlusives)
     * [Supported System Exclusives](#supported-system-exclusives)
     * [Supported Bank systems](#supported-bank-systems)
@@ -145,7 +145,7 @@ Below is the list of currently implemented Non-Registered Parameters.
 | 0x01     | 0x66     | EG Release Time   | Controls the volume envelope release time using CC 72                                      | 64 (no change)     |
 | 0x01     | 0x64     | EG Attack Time    | Controls the volume envelope attack time using CC 73                                       | 64 (no change)     |
 
-#### AWE32 NPRN Compatibility Layer
+#### AWE32 NRPN Compatibility Layer
 As of 3.26.11, spessasynth supports emulation of the AWE32 NRPN generator modification.
 The parameter interpretation is similar to fluidsynth's emulation,
 as it has been tested and found relatively accurate to the sound cards.
