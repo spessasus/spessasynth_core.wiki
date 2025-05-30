@@ -28,7 +28,7 @@ This meta-event allows for distinguishing events on different ports, effectively
 [**The code responsible for assigning the ports.**](https://github.com/spessasus/SpessaSynth/blob/7724bfc6fa67f35741e5778de8c1e4df19dc184d/src/spessasynth_lib/sequencer/worklet_sequencer/song_control.js#L19-L45)
 
 
-Here’s how SpessaSynth handles multi-port MIDI files.
+Here is how SpessaSynth handles multi-port MIDI files.
 It seems to work with various multi-port files and might be helpful for others implementing this functionality as well.
 
 > [!NOTE]

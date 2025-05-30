@@ -76,8 +76,8 @@ midi.modifyMIDI(desiredProgramChanges, desiredControllerChanges, desiredChannels
 > Clearing the channel removes the messages rather than setting volume to 0! This operation is irreversible if the original midi file is lost.
 
 ### applySnapshot
-Applies a [SynthesizerSnapshot](Synthetizer-Class#getsynthesizersnapshot) to the sequence *in place*.
-This means changing the programs and controllers if they [are locked](Synthetizer-Class#lockcontroller).
+Applies a [SynthesizerSnapshot](Synthesizer-Snapshot) to the sequence *in place*.
+This means changing the programs and controllers if they are locked.
 ```js
 midi.applySnapshotToMIDI(snapshot);
 ```

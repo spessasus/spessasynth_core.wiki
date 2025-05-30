@@ -267,7 +267,7 @@ See [Writing MIDI files](Writing-MIDI-Files#modifymidi) for more info.
 
 
 ### applySnapshotToMIDI
-A function for applying a [Synthesizer snapshot](Synthetizer-Class#getsynthesizersnapshot) to a MIDI file.
+A function for applying a [Synthesizer snapshot](Synthesizer-Snapshot) to a MIDI file.
 See [Writing MIDI files](Writing-MIDI-Files) for more info.
 
 ### getUsedProgramsAndKeys

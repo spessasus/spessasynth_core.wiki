@@ -32,7 +32,7 @@ const mid = new MIDIBuilder(name, timeDivision = 480, initialTempo = 120);
 The file is initialized with one track.
 
 This class inherits from `MIDI` which means it can simply be passed to [writeMIDI](Writing-MIDI-Files#writemidi)
-or [Sequencer](Sequencer-Class#initialization).
+or [SpessaSynthSequencer](SpessaSynthSequencer-Class).
 
 ## Methods
 ### flush

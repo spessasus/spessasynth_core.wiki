@@ -121,3 +121,5 @@ const wave = audioToWav({
 fs.writeFileSync(args[2], new Buffer(wave));
 process.exit();
 ```
+
+You can find more examples in the `examples` folder.
