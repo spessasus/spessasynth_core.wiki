@@ -38,9 +38,9 @@ It also contains support for `.dls` files.
 
 ## Initialization
 ```js
-const soundFont = loadSoundFont(arrayBuffer);
+const soundFont = loadSoundFont(buffer);
 ```
-- `arrayBuffer` - An `ArrayBuffer` representing the binary file data either DLS level 1/2 or SoundFont2.
+- `buffer` - An `ArrayBuffer` representing the binary file data either DLS level 1/2 or SoundFont2.
 
 The returned value is the parsed `BasicSoundBank`, described below.
 
