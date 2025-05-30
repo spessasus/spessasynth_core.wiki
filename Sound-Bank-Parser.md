@@ -117,7 +117,7 @@ soundfont.trimSoundBank(midi);
 
 ### getDummySoundfontFile
 Creates a fake soundfont with a single saw wave preset.
-Useful when a synthesizer initialization is needed but the proper soundfont isn't ready yet.
+Useful when a synthesizer initialization is needed but the proper soundfont is not ready yet.
 
 ```js
 const sfBinary = BasicSoundBank.getDummySoundfontFile();
@@ -209,7 +209,7 @@ It must take the following arguments:
 - sampleRate: in Hertz
 - quality: -0.1 is the lowest, 1 is the highest
 
-The function can’t be asynchronous. 
+The function cannot be asynchronous. 
 It should return `Uint8Array` containing the compressed bitstream.
 
 > [!WARNING]

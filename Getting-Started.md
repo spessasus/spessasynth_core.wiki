@@ -42,7 +42,7 @@ so buffer size represents the shortest amount of time between those changes.
 ## Examples
 ### MIDI to WAV converter
 
-Here's what this code does:
+Here is what this code does:
 - Import necessary modules
 - Read the files passed to the command line
 - Initalize the processor

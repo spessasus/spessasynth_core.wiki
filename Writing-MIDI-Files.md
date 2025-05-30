@@ -172,7 +172,7 @@ Defaults to `true`.
 > [!TIP]
 > use [trimSoundBank](Sound-Bank-Parser#trimsoundbank) to drastically reduce the file size.
 > consider also using compression (like shown in example) to save even more space. 
-> (using these both methods I managed to cram a 1GB soundfont into a 5MB RMIDI!)
+> (using these both methods, I managed to cram a 1GB soundfont into a 5MB RMIDI!)
 
 ### Example
 Below is a simple example for exporting an RMIDI file
