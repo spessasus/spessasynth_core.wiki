@@ -14,6 +14,7 @@ This describes what messages SpessaSynth can receive.
   * [Parameter Numbers](#parameter-numbers)
     * [Supported Registered Parameters](#supported-registered-parameters)
     * [Supported Non-Registered Parameters](#supported-non-registered-parameters)
+      * [SoundFont2 NRPN](#soundfont2-nrpn)
       * [AWE32 NRPN Compatibility Layer](#awe32-nrpn-compatibility-layer)
   * [System Exlusives](#system-exlusives)
     * [Supported System Exclusives](#supported-system-exclusives)
@@ -144,6 +145,9 @@ Below is the list of currently implemented Non-Registered Parameters.
 | 0x1      | 0x20     | TVF Filter Cutoff | Controls the filter cutoff using the CC 74 (brightness)                                    | 64 (no change)     |
 | 0x01     | 0x66     | EG Release Time   | Controls the volume envelope release time using CC 72                                      | 64 (no change)     |
 | 0x01     | 0x64     | EG Attack Time    | Controls the volume envelope attack time using CC 73                                       | 64 (no change)     |
+
+#### SoundFont2 NRPN
+As of 3.26.15, spessasynth supports the standard SF2 NRPN implementation.
 
 #### AWE32 NRPN Compatibility Layer
 As of 3.26.11, spessasynth supports emulation of the AWE32 NRPN generator modification.
