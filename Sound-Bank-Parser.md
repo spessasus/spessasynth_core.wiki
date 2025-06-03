@@ -27,6 +27,8 @@ It also contains support for `.dls` files.
   * [Properties](#properties)
     * [presets](#presets)
     * [soundFontInfo](#soundfontinfo)
+    * [defaultModulators](#defaultmodulators)
+    * [customDefaultModulators](#customdefaultmodulators)
   * [SoundFont Internal Structure](#soundfont-internal-structure)
     * [BasicSoundBank structure](#basicsoundbank-structure)
     * [compressionFunction](#compressionfunction)
@@ -150,6 +152,14 @@ Check out [this website](https://mrtenz.github.io/soundfont2/getting-started/sou
 > [!IMPORTANT]
 > `ifil` and `iver` are stored as strings like this: `major.minor`.
 > For example, major 2 minor 1 will be `2.1`
+
+
+### defaultModulators
+All the default modulators for this bank. A list of [Modulator Objects](Modulator-Class)
+
+### customDefaultModulators
+A boolean,
+indicating if the bank uses the [DMOD chunk.](https://github.com/spessasus/soundfont-proposals/blob/main/default_modulators.md)
 
 ## SoundFont Internal Structure
 
