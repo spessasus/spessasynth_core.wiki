@@ -14,6 +14,7 @@ This describes what messages SpessaSynth can receive.
   * [Parameter Numbers](#parameter-numbers)
     * [Supported Registered Parameters](#supported-registered-parameters)
     * [Supported Non-Registered Parameters](#supported-non-registered-parameters)
+      * [Custom Vibrato](#custom-vibrato)
       * [SoundFont2 NRPN](#soundfont2-nrpn)
       * [AWE32 NRPN Compatibility Layer](#awe32-nrpn-compatibility-layer)
   * [System Exlusives](#system-exlusives)
@@ -137,14 +138,28 @@ Below is the list of currently implemented Non-Registered Parameters.
  Note that all these are non-standard GM.
 **These only apply for GS**
 
-| NRPN MSB | NRPN LSB | Name              | Explanation                                                                                | Default            |
-|----------|----------|-------------------|--------------------------------------------------------------------------------------------|--------------------|
-| 0x1      | 0x8      | Vibrato rate      | Controls the vibrato rate. The calculation to hertz is as follows: `hz = (value / 64) * 8` | 0 (disabled)       |
-| 0x1      | 0x9      | Vibrato depth     | Controls the vibrato depth. Depth ratio is as calculated as follows: `depth = value / 2`   | 0 (disabled)       |
-| 0x1      | 0xA      | Vibrato delay     | Controls the vibrato delay. Calculation to seconds is as follows: `(64 / value) / 3`       | 0 (disabled)       |
-| 0x1      | 0x20     | TVF Filter Cutoff | Controls the filter cutoff using the CC 74 (brightness)                                    | 64 (no change)     |
-| 0x01     | 0x66     | EG Release Time   | Controls the volume envelope release time using CC 72                                      | 64 (no change)     |
-| 0x01     | 0x64     | EG Attack Time    | Controls the volume envelope attack time using CC 73                                       | 64 (no change)     |
+| NRPN MSB | NRPN LSB | Name              | Explanation                                                                                 | Default        |
+|----------|----------|-------------------|---------------------------------------------------------------------------------------------|----------------|
+| 0x1      | 0x8      | Vibrato rate      | Controls the vibrato rate. The calculation to hertz is as follows: `hz = (value / 64) * 8`  | 0 (disabled)   |
+| 0x1      | 0x9      | Vibrato depth     | Controls the vibrato depth. Depth in cents is as calculated as follows: `cents = value / 2` | 0 (disabled)   |
+| 0x1      | 0xA      | Vibrato delay     | Controls the vibrato delay. Calculation to seconds is as follows: `s = (64 / value) / 3`    | 0 (disabled)   |
+| 0x1      | 0x20     | TVF Filter Cutoff | Controls the filter cutoff using the CC 74 (brightness)                                     | 64 (no change) |
+| 0x01     | 0x66     | EG Release Time   | Controls the volume envelope release time using CC 72                                       | 64 (no change) |
+| 0x01     | 0x64     | EG Attack Time    | Controls the volume envelope attack time using CC 73                                        | 64 (no change) |
+
+#### Custom Vibrato
+The NPRN vibrato messages have special behavior.
+Any value other than 64 received for any of the states activates it with the default settings:
+- depth = 50 cents
+- rate = 8 Hz
+- delay = 0.6s
+
+After which any changes received through the NRPN (including the one that triggered it) are enabled.
+This behavior has existed since the beginning of this program as a way to enhance the TH MIDI files,
+the original target of SpessaSynth.
+
+[It can be disabled.](https://github.com/spessasus/spessasynth_lib/blob/b0716295820fc6b2e8873a1b0871ca6a0266ea02/src/synthetizer/worklet_processor.js#L281-L292)
+
 
 #### SoundFont2 NRPN
 As of 3.26.15, spessasynth supports the standard SF2 NRPN implementation.
