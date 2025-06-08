@@ -176,7 +176,7 @@ The following describes the internal structure of a SoundFont and includes some 
 ### BasicSoundBank structure
 - `soundFontInfo` (described above)
 - `deletePreset` (preset: Preset) -> Deletes a given preset.
-- `deleteInstrument` (instrument: Instrument) -> Deletes a given instrument. Cannot delete it if it's used.
+- `deleteZones` (instrument: Instrument) -> Deletes a given instrument. Cannot delete it if it's used.
 - `deleteSample` (sample: Sample) -> Deletes a given sample. Cannot delete it if it's used.
 - `instruments` (Instrument[]) -> All instruments.
 - `samples` ([Sample](Sample-Class)[]) -> All samples.
@@ -189,6 +189,7 @@ The following describes the internal structure of a SoundFont and includes some 
   - `morphology` (number) -> Generally unused but preserved.
   - `preload` (keyMin: number, keyMax: number) -> Preloads all samples for the given range.
   - `deleteZone` (index: number) -> Deletes a given preset zone and instrument if not used by anything else.
+  - `globalZone` (BasicZone) -> The global zone of this preset.
   - `presetZones` (PresetZone[]) -> All zones of the preset.
     - `keyRange` ({min: number, max: number}) -> Key range of the zone.
     - `velRange` ({min: number, max: number}) -> Velocity range of the zone.
@@ -199,6 +200,7 @@ The following describes the internal structure of a SoundFont and includes some 
       - `instrumentName` (string) -> The name of the instrument.
       - `safeDeleteZone` (index: number) -> `deleteZone` but only if the instrument's use count is 0. Useful to ensure the instrument is not deleted when used by other presets.
       - `deleteZone` (index: number) -> Deletes a given preset zone and instrument if not used by anything else.
+      - `globalZone` (BasicZone) -> The global zone of this instrument.
       - `instrumentZones` (InstrumentZone[]) -> All zones of the instrument.
         - `keyRange` ({min: number, max: number}) -> Key range of the zone.
         - `velRange` ({min: number, max: number}) -> Velocity range of the zone.
