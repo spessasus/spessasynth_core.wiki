@@ -72,6 +72,7 @@ Write out an SF2 or SF3 file. The return value is an `Uint8Array` - the binary o
 const binary = soundFont.write(options);
 ```
 - `options` - An optional object:
+  - `writeDefaultModulators` - a `boolean` indicating if the [DMOD chunk](https://github.com/spessasus/soundfont-proposals/blob/main/default_modulators.md) should be written.
   - `compress` - A `boolean` indicating if uncompressed samples should be compressed using the lossy Ogg Vorbis codec. This significantly reduces file size.
   - `compressionQuality` - A `number` from -0.1 to 1, indicating compression quality. 1 is the best, -0.1 is the worst.
   - `compressionFunction` - [See this for a detailed explanation](#compressionfunction)

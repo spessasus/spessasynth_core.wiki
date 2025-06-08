@@ -60,6 +60,9 @@ Below are the defined curve types of modulators:
 ### Default Modulators
 Below is the default modulator list for SpessaSynth.
 
+> [!IMPORTANT]
+> SpessaSynth implements the [default modulators proposal](https://github.com/spessasus/soundfont-proposals/blob/main/default_modulators.md).
+
 Note: cB - centibels, 1/10 of a decibel
 
 | Source                                     | Secondary source                           | Destination              | Transform amount  | Notes                         |
