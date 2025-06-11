@@ -177,7 +177,7 @@ The following describes the internal structure of a SoundFont and includes some 
 ### BasicSoundBank structure
 - `soundFontInfo` (described above)
 - `deletePreset` (preset: Preset) -> Deletes a given preset.
-- `deleteZones` (instrument: Instrument) -> Deletes a given instrument. Cannot delete it if it's used.
+- `deleteInstrument` (instrument: Instrument) -> Deletes a given instrument. Cannot delete it if it's used.
 - `deleteSample` (sample: Sample) -> Deletes a given sample. Cannot delete it if it's used.
 - `instruments` (Instrument[]) -> All instruments.
 - `samples` ([Sample](Sample-Class)[]) -> All samples.
