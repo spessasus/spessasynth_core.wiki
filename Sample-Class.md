@@ -62,4 +62,11 @@ The pitch correction to apply in cents. It can be negative.
 console.log(sample.samplePitchCorrection); // -4 (4 cents down)
 ```
 
+### linkedSample
+`BasicSample` or `undefined`. The other linked sample of the stereo pair.
+
+### linkedInstruments
+`BasicInstrument[]`. All the instruments that are using this sample. 
+Note that there may be duplicates of the same instrument if it uses the sample multiple times.
+
 All other properties are internal.

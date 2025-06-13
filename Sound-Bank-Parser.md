@@ -202,6 +202,9 @@ The following describes the internal structure of a SoundFont and includes some 
       - `safeDeleteZone` (index: number) -> `deleteZone` but only if the instrument's use count is 0. Useful to ensure the instrument is not deleted when used by other presets.
       - `deleteZone` (index: number) -> Deletes a given preset zone and instrument if not used by anything else.
       - `globalZone` (BasicZone) -> The global zone of this instrument.
+      - `linkedPresets` (BasicPreset[]) -> All the presets that are using this instrument.
+Note that there may be duplicates of the same preset if it uses the sample multiple times.
+  
       - `instrumentZones` (InstrumentZone[]) -> All zones of the instrument.
         - `keyRange` ({min: number, max: number}) -> Key range of the zone.
         - `velRange` ({min: number, max: number}) -> Velocity range of the zone.

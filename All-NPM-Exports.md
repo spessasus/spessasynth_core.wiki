@@ -41,6 +41,7 @@ This is a (non-exhaustive) list of exports in the NPM package
 - modulatorCurveTypes - an enum for modulator curve types as defined in the SF2 specification.
 - generatorTypes - an enum for all the generators in the SF2 specification, along with a few internal ones.
 - generatorLimits - an object, the key specifies the type, the value is min, max and def (default) values for this generator.
+- sampleTypes - all `sfSampleType`s defined in the SF2 specification.
 - DLSSources - an enum for DLS sources as defined in the DLS level 2 specification.
 - DLSDestinations - an enum for DLS destinations as defined in the DLS level 2 specification.
 
