@@ -33,13 +33,13 @@ console.log(sample.sampleLoopEndIndex); // 8968
 ```
 
 ### sampleType
-The sample type. Note that for compressed samples bit 4 is 1.
+The sample type.
 ```js
 console.log(sample.sampleType); // 2 -> this means "right sample"
 ```
 
 ### isCompressed
-Indicates if the sample is compressed.
+Indicates if the sample is compressed (SF3).
 ```js
 console.log(sample.isCompressed); // true
 ```
