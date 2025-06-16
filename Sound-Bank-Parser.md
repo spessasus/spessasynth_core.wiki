@@ -73,7 +73,11 @@ const binary = soundFont.write(options);
 ```
 - `options` - An optional object:
   - `writeDefaultModulators` - a `boolean` indicating if the [DMOD chunk](https://github.com/spessasus/soundfont-proposals/blob/main/default_modulators.md) should be written.
+  Defaults to true.
+  - ` writeExtendedLimits` - if the [xdta chunk](https://github.com/spessasus/soundfont-proposals/blob/main/extended_limits.md) should be written to allow virtually infinite parameters. 
+  Defaults to true.
   - `compress` - A `boolean` indicating if uncompressed samples should be compressed using the lossy Ogg Vorbis codec. This significantly reduces file size.
+  Defaults to false.
   - `compressionQuality` - A `number` from -0.1 to 1, indicating compression quality. 1 is the best, -0.1 is the worst.
   - `compressionFunction` - [See this for a detailed explanation](#compressionfunction)
   
