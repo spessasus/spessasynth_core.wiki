@@ -1,19 +1,21 @@
 # Sound Bank Parser
 
-This module handles parsing and writing SoundFont2 (`.sf2` and `.sf3`) files.
+This module handles parsing and writing SoundFont2 (`.sf2`, `.sf3` and `.sfogg`) files.
 
 It also contains support for `.dls` files.
 
 > [!TIP]
 > If you encounter any errors in this documentation, please **open an issue!**
 
-[SoundFont2 Specification](http://www.synthfont.com/sfspec24.pdf)
-
-[DLS Level 2 Specification](https://midi.org/dls)
+### Specifications
+ - [SoundFont2 Specification](http://www.synthfont.com/sfspec24.pdf)
+ - [SoundFont3 Description](https://github.com/FluidSynth/fluidsynth/wiki/SoundFont3Format)
+ - [DLS Level 2 Specification](https://midi.org/dls)
 
 ## Table of Contents
 <!-- TOC -->
 * [Sound Bank Parser](#sound-bank-parser)
+    * [Specifications](#specifications)
   * [Table of Contents](#table-of-contents)
   * [Initialization](#initialization)
   * [Methods](#methods)
@@ -25,7 +27,10 @@ It also contains support for `.dls` files.
     * [trimSoundBank](#trimsoundbank)
     * [getDummySoundfontFile](#getdummysoundfontfile)
   * [Properties](#properties)
+    * [isSF3DecoderReady](#issf3decoderready)
     * [presets](#presets)
+    * [instruments](#instruments)
+    * [samples](#samples)
     * [soundFontInfo](#soundfontinfo)
     * [defaultModulators](#defaultmodulators)
     * [customDefaultModulators](#customdefaultmodulators)
@@ -51,7 +56,7 @@ The returned value is the parsed `BasicSoundBank`, described below.
 ### getPreset
 Returns the matching [`Preset` class](Preset-Class) instance.
 ```js
-const preset = soundFont.getPreset(bankNr, presetNr);
+const preset = soundBank.getPreset(bankNr, presetNr);
 ```
 - `bankNr` - MIDI bank number, typically set with the `Bank Select` controller.
 - `presetNr` - MIDI program number, usually set with the `Program Change` message.
@@ -62,14 +67,14 @@ If the requested bank is 128, the first preset with bank 128 will be returned (d
 ### getPresetByName
 Returns the matching [`Preset` class](Preset-Class) instance.
 ```js
-const preset = soundFont.getPresetByName(presetName);
+const preset = soundBank.getPresetByName(presetName);
 ```
 - `presetName` - The name of the preset as a string. If not found, the first preset will be returned.
 
 ### write
 Write out an SF2 or SF3 file. The return value is an `Uint8Array` - the binary of the file.
 ```js
-const binary = soundFont.write(options);
+const binary = soundBank.write(options);
 ```
 - `options` - An optional object:
   - `writeDefaultModulators` - a `boolean` indicating if the [DMOD chunk](https://github.com/spessasus/soundfont-proposals/blob/main/default_modulators.md) should be written.
@@ -100,7 +105,7 @@ Writes out a DLS Level 2 sound bank. The return value is an `Uint8Array` - the b
 
 
 ### mergeSoundfonts
-Merges multiple SoundFonts, adding (not replacing) presets on top of the previous ones, and returns a new SoundFont.
+Merges multiple SoundFonts, adding (not replacing) presets on top of the previous ones, and returns a new soundBank.
 ```js
 BasicSoundBank.mergeSoundBanks(soundfont1, soundfont2, soundfont3, /* more here... */);
 ```
@@ -117,9 +122,9 @@ The INFO data is taken from the first sound bank
 Trims the SoundFont _in place_ to only include samples used in the MIDI sequence,
 down to the exact key-velocity combinations.
 ```js
-soundfont.trimSoundBank(midi);
+soundBank.trimSoundBank(midi);
 ```
-- `midi` - `MIDI` - The MIDI file for which to trim the SoundFont.
+- `midi` - `MIDI` - The MIDI file for which to trim the soundBank.
 
 
 ### getDummySoundfontFile
@@ -138,10 +143,32 @@ const sfBinary = BasicSoundBank.getDummySoundfontFile();
 
 ## Properties
 
+### isSF3DecoderReady
+A Promise object indicating if the SF3/SF2Pack decoder is ready.
+Make sure to await it if you are loading SF3/SF2Pack files.
+It only needs to be awaited once, globally. Then all banks can be loaded synchronously.
+
+> [!NOTE]
+> this property is _static_.
+
 ### presets
-An array of all presets in the SoundFont, ordered by bank and preset number.
+An array of all presets in the bank, ordered by bank and preset number.
 ```js
-console.log(soundFont.presets);
+console.log(soundBank.presets);
+```
+
+### instruments
+An array of all instruments in the bank, not ordered.
+```js
+console.log(soundBank.instruments);
+```
+
+### samples
+An array of all samples in the bank, not ordered.
+
+An array of all instruments in the bank, not ordered.
+```js
+console.log(soundBank.instruments);
 ```
 
 ### soundFontInfo
@@ -168,7 +195,7 @@ indicating if the bank uses the [DMOD chunk.](https://github.com/spessasus/sound
 
 ## SoundFont Internal Structure
 
-The following describes the internal structure of a SoundFont and includes some methods not mentioned above. Useful for editing the SoundFont.
+The following describes the internal structure of a SoundFont and includes some methods not mentioned above. Useful for editing the soundBank.
 
 **Legend:**
 
@@ -237,7 +264,7 @@ It should return `Uint8Array` containing the compressed bitstream.
 > Using the function linked above is recommended.
 
 > [!NOTE]
-> Note that using a custom function allows for using *any* type of compression for the SF3 soundfont.
+> Note that using a custom function allows for using *any* type of compression for the SF3 soundBank.
 > This is allowed by the [RFC describing SF3 spec](https://github.com/FluidSynth/fluidsynth/wiki/SoundFont3Format)
 >, but SpessaSynth can only read Ogg Vorbis compression.
 
@@ -248,7 +275,7 @@ import { encodeVorbis } from './libvorbis/encode_vorbis.js'; // adjust the path 
 
 Then pass it to the write method:
 ```js
-const file = soundFont.write({
+const file = soundBank.write({
   compress: true,
   compressionQuality: 0.5,
   compressionFunction: encodeVorbis
