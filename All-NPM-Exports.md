@@ -29,10 +29,12 @@ This is a (non-exhaustive) list of exports in the NPM package
 - loadSoundFont - the main function for loading a sound bank.
 - BasicSoundBank - represents a sound bank file. (be it DLS or SF2)
 - BasicSample - represents a sample. (be it DLS or SF2)
-- BasicInstrumentZone - represents an instrument zone in a sound bank.
+- BasicZone - represents a generic zone (only generators, modulators and ranges).
+- BasicGlobalZone - represents a global zone. Extends BasicZone but doesn't add properties.
+- BasicInstrumentZone - represents an instrument zone in a sound bank. Extends BasicZone with a `sample` property.
 - BasicInstrument - represents an instrument (layer two) in a sound bank.
 - BasicPreset - represents a preset (top layer) in a sound bank.
-- BasicPresetZone - represents a preset zone in a sound bank.
+- BasicPresetZone - represents a preset zone in a sound bank. Extends BasicZone with a `instrument` property.
 - Generator - represents an SF2 generator.
 - Modulator - represents an SF2 modulator.
 
