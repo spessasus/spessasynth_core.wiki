@@ -36,6 +36,7 @@ It also contains support for `.dls` files.
     * [customDefaultModulators](#customdefaultmodulators)
   * [SoundFont Internal Structure](#soundfont-internal-structure)
     * [BasicSoundBank structure](#basicsoundbank-structure)
+    * [progressFunction](#progressfunction)
     * [compressionFunction](#compressionfunction)
 <!-- TOC -->
 
@@ -74,18 +75,24 @@ const preset = soundBank.getPresetByName(presetName);
 ### write
 Write out an SF2 or SF3 file. The return value is an `Uint8Array` - the binary of the file.
 ```js
-const binary = soundBank.write(options);
+const binary = await soundBank.write(options);
 ```
 - `options` - An optional object:
   - `writeDefaultModulators` - a `boolean` indicating if the [DMOD chunk](https://github.com/spessasus/soundfont-proposals/blob/main/default_modulators.md) should be written.
   Defaults to true.
   - ` writeExtendedLimits` - if the [xdta chunk](https://github.com/spessasus/soundfont-proposals/blob/main/extended_limits.md) should be written to allow virtually infinite parameters. 
   Defaults to true.
-  - `compress` - A `boolean` indicating if uncompressed samples should be compressed using the lossy Ogg Vorbis codec. This significantly reduces file size.
+  - `compress` - A `boolean` indicating if any uncompressed samples should be compressed using the lossy Ogg Vorbis codec. This significantly reduces file size.
   Defaults to false.
-  - `compressionQuality` - A `number` from -0.1 to 1, indicating compression quality. 1 is the best, -0.1 is the worst.
+  - `decompress` - A `boolean` indicating if any compressed samples should be decompressed. 
+  If false, the compressed samples are preserved which results in faster write time and no quality loss.
+  Defaults to false and not recommended.
+  - `progressFunction` - [See this for a detailed explanation](#progressfunction)
   - `compressionFunction` - [See this for a detailed explanation](#compressionfunction)
   
+> [!IMPORTANT]
+> This function is _asynchronous._
+
 > [!IMPORTANT]
 > If the SoundFont was already compressed, it will not be decompressed to avoid losing quality.
 
@@ -93,11 +100,21 @@ const binary = soundBank.write(options);
 > This method is memory and CPU intensive with large SoundFonts, especially if compression is enabled.
 
 ### writeDLS
-Writes out a DLS Level 2 sound bank. The return value is an `Uint8Array` - the binary of the file.
+Writes out a DLS Level 2 sound bank. The returned value is an `Uint8Array` - the binary of the file.
+```js
+const dls = await soundBank.writeDLS(options);
+```
+
+- `options` - An optional object:
+  - `progressFunction` - [See this for a detailed explanation](#progressfunction)
+
 
 > [!CAUTION]
 > This method is experimental and may produce corrupted files.
 > [See this for more info.](DLS-Conversion-Problem)
+
+> [!WARNING]
+> This method is _asynchronous._
 
 > [!WARNING]
 > This method is memory and CPU intensive with large SoundFonts.
@@ -132,13 +149,13 @@ Creates a fake soundfont with a single saw wave preset.
 Useful when a synthesizer initialization is needed but the proper soundfont is not ready yet.
 
 ```js
-const sfBinary = BasicSoundBank.getDummySoundfontFile();
+const sfBinary = await BasicSoundBank.getDummySoundfontFile();
 ```
 
 - the returned value is an `ArrayBuffer` - the binary represenation of a soundfont file.
 
 > [!NOTE]
-> This method is _static_
+> This method is _static_ and _asynchronous_
 
 
 ## Properties
@@ -245,23 +262,26 @@ Note that there may be duplicates of the same preset if it uses the sample multi
         - `sample` (Sample) -> The sample of the zone. Undefined if global.
           - See [Sample class](Sample-Class)
 
+### progressFunction
+This _optional_ function gets called after every sample has been written.
+It can be useful for displaying progress for long writing operations.
+
+It takes the following arguments:
+- sampleName - `string` - sample's name.
+- writtenCount - `number` - the count of written samples so far.
+- totalSampleCount - `number` - the total number of samples.
+
+Please note that it's usually only effective when writing with compression, as raw writing is inlined for speed.
+
 ### compressionFunction
+This function must be provided if `compress` is enabled.
 
-Either copy [this folder](https://github.com/spessasus/SpessaSynth/tree/master/src/website/externals/libvorbis)
-into your project,
-or you can write your own function.
-It must take the following arguments:
-- audioData: an array of `Float32Array`. Always has length of 1.
-- channelCount: length of audioData (the array, not the `Float32Array`s inside.
-- sampleRate: in Hertz
-- quality: -0.1 is the lowest, 1 is the highest
+The function takes the following arguments:
+- audioData: a `Float32Array` with the sample data.
+- sampleRate: in Hertz.
 
-The function cannot be asynchronous. 
-It should return `Uint8Array` containing the compressed bitstream.
-
-> [!WARNING]
-> Writing your own function is for advanced users only.
-> Using the function linked above is recommended.
+The function is recommended to be asynchronous. 
+It must return an `Uint8Array` instance containing the compressed bitstream.
 
 > [!NOTE]
 > Note that using a custom function allows for using *any* type of compression for the SF3 soundBank.
@@ -275,9 +295,8 @@ import { encodeVorbis } from './libvorbis/encode_vorbis.js'; // adjust the path 
 
 Then pass it to the write method:
 ```js
-const file = soundBank.write({
+const file = await soundBank.write({
   compress: true,
-  compressionQuality: 0.5,
   compressionFunction: encodeVorbis
 });
 ```

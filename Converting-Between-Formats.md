@@ -30,37 +30,36 @@ Downloadable Sounds (DLS), or MIDI-related formats (RMI, MIDI), these examples w
 
 ```js
 const sfont = loadSoundFont(input);
-const output = sfont.write({
+const output = await sfont.write({
     compress: true,
-    compressionQuality: 0.5, // adjust this to your liking
-    compressionFunction: EncodeVorbisFunction // make sure to get the function for compression
+    compressionFunction: SampleEncodingFunction // make sure to get the function for compression
 });
 ```
 
 ## DLS to SF2
 ```js
 const sfont = loadSoundFont(input);
-const output = sfont.write();
+const output = await sfont.write();
 ```
 
 ## SF2 To DLS
 Make sure to read about [the DLS conversion problem](DLS-Conversion-Problem)
 ```js
 const sfont = loadSoundFont(input);
-const output = sfont.writeDLS();
+const output = await sfont.writeDLS();
 ```
 
 ## RMI To MIDI
 ```js
 const RMID = new MIDI(input);
-const output = RMID.writeMIDI();
+const output = await RMID.writeMIDI();
 ```
 
 ## RMI To SF2/SF3
 ```js
 const RMID = new MIDI(input);
 const sfont = loadSoundFont(RMID.embeddedSoundFont);
-const output = sfont.write();
+const output = await sfont.write();
 ```
 
 ## SF2/DLS + MIDI To RMI
@@ -69,7 +68,7 @@ This uses two inputs, `input1` for MIDI and `input2` for SoundFont.
 const mid = new MIDI(input1);
 const sfont = loadSoundFont(input2);
 // compress this if you want
-const sfontBinary = sfont.write();
+const sfontBinary = await sfont.write();
 const output = mid.writeRMIDI(
     sfontBinary,
     sfont,
@@ -89,7 +88,7 @@ const output = mid.writeRMIDI(
 ```js
 const dlsRMID = new MIDI(input);
 const sfont = loadSoundFont(dlsRMID.embeddedSoundFont);
-const sfontBinary = sfont.write();
+const sfontBinary = await sfont.write();
 const output = dlsRMID.writeRMIDI(
     sfontBinary,
     sfont,
@@ -108,6 +107,6 @@ const output = dlsRMID.writeRMIDI(
         // either use the embedded one or today                     
         creationDate: dlsRMID.RMIDInfo["ICRD"] || new Date().toDateString()
     },
-    false // adjust program changes: recommend false for that one
+    false // adjust program changes: I recommend false for that one
 );
 ```

@@ -199,10 +199,9 @@ document.getElementById("export").onchange = async () => {
     // trim the soundfont
     soundfont.trimSoundBank(soundfont);
     // write out with compression to save space (0.5 is medium quality)
-    const soundfontBinary = soundfont.write({
+    const soundfontBinary = await soundfont.write({
         compress: true, 
-        compressionQuality: 0.5,
-        compressionFunction: EncodeVorbisFunction // Remember to get your compression function
+        compressionFunction: SampleEncodingFunction // Remember to get your compression function
     });
     // get the rmidi
     const rmidiBinary = midi.writeRMIDI(soundfontBinary, soundfont, 0, 'utf-8', {
