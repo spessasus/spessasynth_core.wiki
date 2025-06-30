@@ -5,6 +5,11 @@
 npm install --save spessasynth_core
 ```
 
+## Minimal Setup
+A minimal setup for the synthesizer involves two lines of code:
+```ts
+const synth = new SpessaSynthProcessor()
+```
 
 ## Understanding the audio loop
 Spessasynth_core provides very *raw* access to the audio data, outputing float PCM samples.

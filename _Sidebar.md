@@ -5,6 +5,7 @@
 
 ### [SpessaSynthProcessor](SpessaSynthProcessor-Class)
 
+- [Sound Bank Manager](Sound-Bank-Manager)
 - [KeyModifierManager](Key-Modifier-Manager)
 - [Event types](Synth-Event-Types)
 

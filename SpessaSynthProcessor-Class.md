@@ -6,6 +6,7 @@ The core synthesis engine of SpessaSynth.
 * [SpessaSynthProcessor](#spessasynthprocessor)
     * [Example](#example)
   * [Initialization](#initialization)
+    * [Managers](#managers)
     * [options](#options)
       * [enableEventSystem](#enableeventsystem)
       * [initialTime](#initialtime)
@@ -44,6 +45,10 @@ const synth = new SpessaSynthProcessor(sampleRate, options);
 ```
 - sampleRate - number - sample rate in Hertz, like 44,100Hz.
 - options, an object, explained below
+
+### Managers
+- [Key Modifier Manager](Key-Modifier-Manager)
+- [Sound Bank Manager](Sound-Bank-Manager)
 
 ### options
 #### enableEventSystem
@@ -90,6 +95,10 @@ All `Float32Array`s must be the same length.
 > The LFOs and envelopes are only processed at the beginning.
 > The audio buffer should not be longer than 256 samples.
 
+
+> [!TIP]
+> If `effetctsEnabled` is set to false, the effect arrays passed can be empty (`[]`).
+
 ### renderAudioSplit
 
 Render float32 audio data of separate channels at once.
@@ -109,6 +118,10 @@ All `Float32Array`s must be the same length.
 > This method renders a single quantum of audio.
 > The LFOs and envelopes are only processed at the beginning.
 > The audio buffer should not be longer than 256 samples.
+
+
+> [!TIP]
+> If `effetctsEnabled` is set to false, the effect arrays passed can be empty (`[]`).
 
 ### destroySynthProcessor
 
