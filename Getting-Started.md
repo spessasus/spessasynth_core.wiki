@@ -40,9 +40,25 @@ while(true)
 This loop processes the sequencer before rendering the audio to the buffers.
 Note that spessasynth_core does not provide audio effects, so you will have to supply your own.
 
-Also keep in mind that the buffer size should not be larger than 128,
+Also keep in mind that the buffer size should not be larger than 256,
 as the renderAudio function calculates the envelopes and LFOs once,
 so buffer size represents the shortest amount of time between those changes.
+
+To use a larger buffer, you can do:
+```js
+// divisible by 128
+const dry = [new Float32Array(2048), new Float32Array(2048)];
+const reverb = [new Float32Array(2048), new Float32Array(2048)];
+const chorus = [new Float32Array(2048), new Float32Array(2048)];
+// 2048 / 128 = 16;
+for(let i = 0; i < 16; i++) 
+{
+    // start rendering at a given offset and render 128 samples
+    processor.renderAudio(dry, reverb, chorus, i * 128, 128);
+}
+```
+
+Check out the [renderAudio method](SpessaSynthProcessor-Class#renderaudio) for more information.
 
 ## Examples
 ### MIDI to WAV converter
@@ -62,67 +78,63 @@ Here is what this code does:
 
 ```js
 import * as fs from "node:fs";
-import { MIDI } from "spessasynth_core";
-import { SpessaSynthProcessor } from "spessasynth_core";
-import { SpessaSynthSequencer } from "spessasynth_core";
-import { audioToWav } from "spessasynth_core";
-import { loadSoundFont } from "spessasynth_core";
+import { MIDI } from "../../src/midi/midi_loader.js";
+import { SpessaSynthProcessor } from "../../src/synthetizer/audio_engine/main_processor.js";
+import { SpessaSynthSequencer } from "../../src/sequencer/sequencer_engine.js";
+import { audioToWav } from "../../src/utils/buffer_to_wav.js";
+import { loadSoundFont } from "../../src/soundfont/load_soundfont.js";
 
 // process arguments
 const args = process.argv.slice(2);
 if (args.length !== 3)
 {
-    console.log("Usage: node index.js <soundfont path> <midi path> <wav output path>");
+    console.info("Usage: node index.js <soundfont path> <midi path> <wav output path>");
     process.exit();
 }
 const sf = fs.readFileSync(args[0]);
 const mid = fs.readFileSync(args[1]);
 const midi = new MIDI(mid);
-
-// calculate duration
 const sampleRate = 44100;
-const sampleCount = 44100 * (midi.duration + 2);
-
-// initalize processor
+const sampleCount = Math.ceil(44100 * (midi.duration + 2));
 const synth = new SpessaSynthProcessor(sampleRate, {
     enableEventSystem: false,
     effectsEnabled: false
 });
 synth.soundfontManager.reloadManager(loadSoundFont(sf));
 await synth.processorInitialized;
-
-// initialize the sequencer
 const seq = new SpessaSynthSequencer(synth);
 seq.loadNewSongList([midi]);
 seq.loop = false;
-
-// initialize output buffers
 const outLeft = new Float32Array(sampleCount);
 const outRight = new Float32Array(sampleCount);
+const start = performance.now();
 let filledSamples = 0;
 // note: buffer size is recommended to be very small, as this is the interval between modulator updates and LFO updates
-const bufSize = 128;
-while (filledSamples + bufSize < sampleCount)
+const BUFFER_SIZE = 128;
+let i = 0;
+const durationRounded = Math.floor(seq.midiData.duration * 100) / 100;
+const outputArray = [outLeft, outRight];
+while (filledSamples < sampleCount)
 {
-    const bufLeft = new Float32Array(bufSize);
-    const bufRight = new Float32Array(bufSize);
     // process sequencer
     seq.processTick();
-    const arr = [bufLeft, bufRight];
     // render
-    synth.renderAudio(arr, arr, arr);
-    // write out
-    outLeft.set(bufLeft, filledSamples);
-    outRight.set(bufRight, filledSamples);
-    filledSamples += bufSize;
+    const bufferSize = Math.min(BUFFER_SIZE, sampleCount - filledSamples);
+    synth.renderAudio(outputArray, [], [], filledSamples, bufferSize);
+    filledSamples += bufferSize;
+    i++;
+    // log progress
+    if (i % 100 === 0)
+    {
+        console.info("Rendered", Math.floor(seq.currentTime * 100) / 100, "/", durationRounded);
+    }
 }
-
-// convert to wav and save
-const wave = audioToWav({
-    leftChannel: outLeft,
-    rightChannel: outRight,
-    sampleRate: sampleRate
-});
+const rendered = Math.floor(performance.now() - start);
+console.info("Rendered in", rendered, `ms (${Math.floor((midi.duration * 1000 / rendered) * 100) / 100}x)`);
+const wave = audioToWav(
+    [outLeft, outRight],
+    sampleRate
+);
 fs.writeFileSync(args[2], new Buffer(wave));
 process.exit();
 ```

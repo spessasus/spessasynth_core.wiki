@@ -81,19 +81,21 @@ TODO
 Render float32 audio data to the stereo outputs.
 
 ```js
-synth.renderAudio(outputs, reverb, chorus);
+synth.renderAudio(outputs, reverb, chorus, startIndex = 0, sampleCount = all);
 ```
 
 - outputs - an array of exactly two `Float32Array` - the left and right audio output buffer, respectively.
 - reverb - an array of exactly two `Float32Array` - the left and right audio buffer for the reverb processor.
 - chorus - an array of exactly two `Float32Array` - the left and right audio buffer for the chorus processor.
+- startIndex - optional, `number` - the offset at which to start rendering audio in the provided arrays. Default is 0.
+- sampleCount - optional, `number` - the number of samples to render. Default is the entire length, starting from `startIndex`.
 
 All `Float32Array`s must be the same length.
 
 > [!CAUTION]
 > This method renders a single quantum of audio.
 > The LFOs and envelopes are only processed at the beginning.
-> The audio buffer should not be longer than 256 samples.
+> The sampleCount/audio buffer should not be longer than 256 samples.
 
 
 > [!TIP]
@@ -104,20 +106,22 @@ All `Float32Array`s must be the same length.
 Render float32 audio data of separate channels at once.
 
 ```js
-synth.renderAudio(reverbChannels, chorusChannels, separateChannels);
+synth.renderAudioSplit(reverbChannels, chorusChannels, separateChannels, startIndex = 0, sampleCount = all);
 ```
 
 - reverbChannels - an array of exactly two `Float32Array` - the left and right audio buffer for the reverb processor.
 - chorusChannels - an array of exactly two `Float32Array` - the left and right audio buffer for the chorus processor.
 - separateChannels - an array of exactly 16 pairs of `Float32Array` - one pair represents one channel,
   for example, the first pair is first channels L and R outputs and so on.
+- startIndex - optional, `number` - the offset at which to start rendering audio in the provided arrays. Default is 0.
+- sampleCount - optional, `number` - the number of samples to render. Default is the entire length, starting from `startIndex`.
 
 All `Float32Array`s must be the same length.
 
 > [!CAUTION]
 > This method renders a single quantum of audio.
 > The LFOs and envelopes are only processed at the beginning.
-> The audio buffer should not be longer than 256 samples.
+> The sampleCount/audio buffer should not be longer than 256 samples.
 
 
 > [!TIP]
