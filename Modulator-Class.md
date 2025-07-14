@@ -83,11 +83,19 @@ Note: cB - centibels, 1/10 of a decibel
 | CC 74 Positive Bipolar Linear              | No controller                              | Initial Filter Cutoff    | 6000   abs cents  | ⚠️ NOT STANDARD ⚠️            |
 | CC 71 Positive Bipolar Linear              | No controller                              | Initial Filter Resonance | 250           cB  | ⚠️ NOT STANDARD ⚠️            |
 
-> [!IMPORTANT]
-> The Filter Resonance default modulator is _hard-coded_ to not affect the DSP gain like the SF2 specification requires.
-> This is done because neither XG nor GS reacted that way to CC 71. 
-> Other than that, the filter is fully to the spec. 
-> All other modulators/generators affect the gain as the spec requires.
+## Resonant modulator
+SpessaSynth treats a specific modulator as a _resonant modulator._ That is:
+
+- Source 1: CC 71 Positive Bipolar Linear  
+- Source 2: No controller Positive Unipolar Linear (0x0)
+- Destination: Initial Filter Resonance
+
+This modulator is coded to not affect the DSP gain like the SF2 specification requires.
+This is done because neither XG nor GS reacted that way to CC 71. 
+Other than that, the filter is fully to the spec. 
+All other modulators/generators affect the gain as the spec requires.
+
+This approach allows the soundfont engineer to overwrite or delete the modulator, while maintaining the same behavior.
 
 ## Reverb and Chorus modulators
 SpessaSynth has custom behavior for these modulators, emulating BASSMIDI:
