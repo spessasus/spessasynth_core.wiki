@@ -78,17 +78,17 @@ Here is what this code does:
 
 ```js
 import * as fs from "node:fs";
-import { MIDI } from "../../src/midi/midi_loader.js";
-import { SpessaSynthProcessor } from "../../src/synthetizer/audio_engine/main_processor.js";
-import { SpessaSynthSequencer } from "../../src/sequencer/sequencer_engine.js";
-import { audioToWav } from "../../src/utils/buffer_to_wav.js";
-import { loadSoundFont } from "../../src/soundbank/load_soundfont.js";
+import { MIDI } from "../../src/midi/midi_loader";
+import { SpessaSynthProcessor } from "../../src/synthetizer/audio_engine/main_processor";
+import { SpessaSynthSequencer } from "../../src/sequencer/sequencer_engine";
+import { audioToWav } from "../../src/utils/buffer_to_wav";
+import { loadSoundFont } from "../../src/soundbank/load_soundfont";
 
 // process arguments
 const args = process.argv.slice(2);
 if (args.length !== 3)
 {
-    console.info("Usage: node index.js <soundbank path> <midi path> <wav output path>");
+    console.info("Usage: node index.ts <soundbank path> <midi path> <wav output path>");
     process.exit();
 }
 const sf = fs.readFileSync(args[0]);

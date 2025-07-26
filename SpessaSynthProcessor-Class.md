@@ -29,7 +29,6 @@ The core synthesis engine of SpessaSynth.
     * [channelPressure](#channelpressure)
     * [polyPressure](#polypressure)
     * [stopAllChannels](#stopallchannels)
-    * [setSystem](#setsystem)
   * [Properties](#properties)
     * [onEventCall](#oneventcall)
     * [onChannelPropertyChange](#onchannelpropertychange)
@@ -285,15 +284,6 @@ synth.stopAllChannels(force = false);
 
 - force - if true, the voices will be cut instead of releasing smoothly
 
-### setSystem
-
-Set a MIDI bank select system.
-
-```js
-synth.setSystem(system);
-```
-
-- system - `gs`, `gm2`, `gm` or `xg` - refer to [MIDI implementation](MIDI-Implementation#supported-bank-systems) for more info.
 
 ## Properties
 
