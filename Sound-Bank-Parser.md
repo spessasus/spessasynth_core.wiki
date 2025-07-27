@@ -149,7 +149,7 @@ Creates a fake soundfont with a single saw wave preset.
 Useful when a synthesizer initialization is needed but the proper soundfont is not ready yet.
 
 ```js
-const sfBinary = await BasicSoundBank.getDummySoundfontFile();
+const sfBinary = await BasicSoundBank.getSampleSoundBankFile();
 ```
 
 - the returned value is an `ArrayBuffer` - the binary represenation of a soundfont file.
