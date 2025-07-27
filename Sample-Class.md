@@ -17,19 +17,19 @@ All other methods are internal.
 ### sampleName
 The sample's name.
 ```js
-console.log(sample.sampleName); // "Standard SnareL"
+console.log(sample.name); // "Standard SnareL"
 ```
 
 ### sampleLoopStartIndex
 The sample's loop start index. In sample data points, relative to the start of the sample.
 ```js
-console.log(sample.sampleLoopStartIndex); // 5834
+console.log(sample.loopStart); // 5834
 ```
 
 ### sampleLoopEndIndex
 The sample's loop end index. In sample data points, relative to the start of the sample.
 ```js
-console.log(sample.sampleLoopEndIndex); // 8968
+console.log(sample.loopEnd); // 8968
 ```
 
 ### sampleType
@@ -53,13 +53,13 @@ console.log(sample.sampleRate); // 44100
 ### samplePitch
 The MIDI key number of the recorded pitch for this sample.
 ```js
-console.log(sample.samplePitch); // 60 (Middle C)
+console.log(sample.originalKey); // 60 (Middle C)
 ```
 
 ### samplePitchCorrection
 The pitch correction to apply in cents. It can be negative.
 ```js
-console.log(sample.samplePitchCorrection); // -4 (4 cents down)
+console.log(sample.pitchCorrection); // -4 (4 cents down)
 ```
 
 ### linkedSample

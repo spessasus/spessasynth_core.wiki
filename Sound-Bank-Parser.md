@@ -68,7 +68,7 @@ If the requested bank is 128, the first preset with bank 128 will be returned (d
 ### getPresetByName
 Returns the matching [`Preset` class](Preset-Class) instance.
 ```js
-const preset = soundBank.getPresetByName(presetName);
+const preset = soundBank.getPresetByName(name);
 ```
 - `presetName` - The name of the preset as a string. If not found, the first preset will be returned.
 

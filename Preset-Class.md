@@ -36,7 +36,7 @@ More info about the `Generator` class is [here](Generator-Class)
 ### presetName
 The preset's name as string.
 ```js
-console.log(preset.presetName); // for example: "Drawbar Organ"
+console.log(preset.name); // for example: "Drawbar Organ"
 ```
 ### bank
 The preset's bank number. Used in MIDI `Bank Select` controller.
