@@ -100,7 +100,7 @@ const synth = new SpessaSynthProcessor(sampleRate, {
     enableEventSystem: false,
     effectsEnabled: false
 });
-synth.soundfontManager.reloadManager(loadSoundFont(sf));
+synth.soundBankManager.reloadManager(loadSoundFont(sf));
 await synth.processorInitialized;
 const seq = new SpessaSynthSequencer(synth);
 seq.loadNewSongList([midi]);

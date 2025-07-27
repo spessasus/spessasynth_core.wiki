@@ -58,7 +58,7 @@ const output = await RMID.writeMIDI();
 ## RMI To SF2/SF3
 ```js
 const RMID = new MIDI(input);
-const sfont = loadSoundFont(RMID.embeddedSoundFont);
+const sfont = loadSoundFont(RMID.embeddedSoundBank);
 const output = await sfont.write();
 ```
 
@@ -78,7 +78,7 @@ const output = mid.writeRMIDI(
         // all the values below are examples, showing how to copy MIDI data to the RMI file
         name: mid.midiName,
         copyright: mid.copyright,
-        engineer: sfont.soundFontInfo["IENG"],
+        engineer: sfont.soundBankInfo["IENG"],
     },
     true // adjust program changes: recommended for self-contained files
 );
@@ -87,7 +87,7 @@ const output = mid.writeRMIDI(
 ## DLS RMI To SF2 RMI
 ```js
 const dlsRMID = new MIDI(input);
-const sfont = loadSoundFont(dlsRMID.embeddedSoundFont);
+const sfont = loadSoundFont(dlsRMID.embeddedSoundBank);
 const sfontBinary = await sfont.write();
 const output = dlsRMID.writeRMIDI(
     sfontBinary,
@@ -98,7 +98,7 @@ const output = dlsRMID.writeRMIDI(
         // here we try to extract the metadata from the file, then fall back to embedded MIDI
         name: dlsRMID.RMIDInfo["INAM"] || dlsRMID.midiName,
         copyright: dlsRMID.RMIDInfo["ICOP"] || dlsRMID.copyright,
-        engineer: sfont.soundFontInfo["IENG"],
+        engineer: sfont.soundBankInfo["IENG"],
         artist: dlsRMID.RMIDInfo["IART"],
         // both IPRD and IALB represent album name
         album: dlsRMID.RMIDInfo["IPRD"] || dlsRMID.RMIDInfo["IALB"],

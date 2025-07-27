@@ -4,7 +4,7 @@ Manages the sound banks of the parent `SpessaSynthProcessor` instance.
 ## Accessing
 Access it through the `soundfontManager` property.
 ```js
-processor.soundfontManager.doSomething();
+processor.soundBankManager.doSomething();
 ```
 
 ## Lookup behavior
@@ -32,7 +32,7 @@ This method clears _all_ loaded sound banks and replaces them with a new one,
 with an ID `main` and bank offset of 0.
 
 ```js
-processor.soundfontManager.reloadManager(soundBank);
+processor.soundBankManager.reloadManager(soundBank);
 ```
 - `soundBank` - `BasicSoundBank` - the new sound bank to replace the old list with.
 
@@ -40,7 +40,7 @@ processor.soundfontManager.reloadManager(soundBank);
 This method removes a sound bank with a given ID from the sound bank list.
 
 ```js
-processor.soundfontManager.deleteSoundFont(id);
+processor.soundBankManager.deleteSoundBank(id);
 ```
 - `id` - `string` - the ID of the sound bank to remove.
 
@@ -49,7 +49,7 @@ This method adds a new sound bank with a given ID to the list,
 or replaces an existing one.
 
 ```js
-processor.soundfontManager.addNewSoundFont(soundBank, id, bankOffset);
+processor.soundBankManager.addNewSoundBank(soundBank, id, bankOffset);
 ```
 - `soundBank` - `BasicSoundBank` - the new sound bank to add.
 - `id` - `string` - the ID of the sound bank. If it already exists, it will be replaced.
@@ -59,7 +59,7 @@ processor.soundfontManager.addNewSoundFont(soundBank, id, bankOffset);
 This method gets the current sound bank priority order.
 
 ```js
-const order = processor.soundfontManager.getCurrentSoundFontOrder();
+const order = processor.soundBankManager.getSoundBankOrder();
 ```
 The returned value is `string[]` - the sound bank IDs in the descending priority.
 
@@ -67,7 +67,7 @@ The returned value is `string[]` - the sound bank IDs in the descending priority
 This function edits the sound bank priority.
 
 ```js
-synth.soundfontManager.rearrangeSoundFonts(newOrderedList);
+synth.soundBankManager.setSoundBankOrder(newOrderedList);
 ```
 
 - newOrderedList - array of `string` - The new list of the sound bank IDs, in the desired order.

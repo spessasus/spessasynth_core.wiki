@@ -118,7 +118,7 @@ This function writes out an RMIDI file (MIDI + SF2).
 ```js
 const rmidiBinary = midi.writeRMIDI(
     soundfontBinary,
-    soundfont, 
+    soundBank, 
     bankOffset = 0, 
     encoding = "Shift_JIS", 
     metadata = {},

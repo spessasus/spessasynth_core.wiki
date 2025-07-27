@@ -252,7 +252,7 @@ This function writes out an RMIDI file (MIDI + SF2).
 ```js
 const rmidiBinary = midi.writeRMIDI(
     soundfontBinary,
-    soundfont, 
+    soundBank, 
     bankOffset = 0, 
     encoding = "Shift_JIS", 
     metadata = {},
@@ -275,7 +275,7 @@ Goes through the MIDI file and returns all used program numbers and MIDI key:vel
  for a given sound bank (used for capital tone fallback).
 
 ```js
-const used = midi.getUsedProgramsAndKeys(soundfont);
+const used = midi.getUsedProgramsAndKeys(soundBank);
 ```
 
 - soundfont - `BasicSoundBank` - an instance of the parsed soundbank to "play" the MIDI with.
