@@ -1,0 +1,1 @@
+# [The docs have moved](https://spessasus.github.io/spessasynth_core/spessa-synth-sequencer)
